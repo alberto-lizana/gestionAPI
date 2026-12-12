@@ -64,6 +64,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // AUTH
                 .requestMatchers("/login").permitAll()
+                .requestMatchers("/auth/recuperar").permitAll()
+                .requestMatchers("/auth/restablecer").permitAll()
 
                 // ROL
                 .requestMatchers("/rol/todos").hasRole(ADMIN)
