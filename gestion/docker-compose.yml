@@ -1,7 +1,6 @@
 services:
   back-gestion:
-    build:
-      context: .
+    image: gestion-backend:latest
     container_name: back-gestion
     ports:
       - "8082:8082"
@@ -9,12 +8,13 @@ services:
       - .env
     volumes:
       - "D:/Wallet_AC6ILM6T53TV9DYX:/app/wallet:ro"
+    restart: unless-stopped
 
   front-gestion:
-    build:
-      context: C:/Users/La Diva/Desktop/FrontGestion/front-gestion
+    image: gestion-frontend:latest
     container_name: front-gestion
     ports:
       - "4202:80"
     depends_on:
       - back-gestion
+    restart: unless-stopped
